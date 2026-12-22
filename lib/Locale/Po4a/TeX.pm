@@ -648,7 +648,7 @@ translate_buffer().
 our %translate_buffer_env = ();
 
 sub translate_buffer {
-    my ( $self, $buffer, $no_wrap, @env ) = ( shift, shift, shift, @_ );
+    my ( $self, $buffer, $no_wrap, @env ) = ( shift, shift, shift || 0, @_ );
 
     if ( @env and defined $translate_buffer_env{ $env[-1] } ) {
         return &{ $translate_buffer_env{ $env[-1] } }( $self, $buffer, $no_wrap, @env );
