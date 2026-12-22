@@ -116,10 +116,10 @@ These are this module's particular options:
 
 =over 4
 
-=item B<debug>
+=item B<debug-*>
 
-Activate debugging for some internal mechanisms of this module.
-Use the source to see which parts can be debugged.
+Activate debugging for some internal mechanisms of this module and its
+derivatives.  Use the source to see which parts can be debugged.
 
 =item B<no_wrap>
 
@@ -287,7 +287,7 @@ my %type_end = ( '{' => '}', '[' => ']', ' ' => '' );
 #########################
 #### DEBUGGING STUFF ####
 #########################
-my %debug = (
+our %debug = (
     'pretrans'         => 0,    # see pre-conditioning of translation
     'postrans'         => 0,    # see post-conditioning of translation
     'translate'        => 0,    # see translation
@@ -1633,8 +1633,11 @@ sub initialize {
     $self->{options}{'no_wrap'}         = '';
     $self->{options}{'verbatim'}        = '';
     $self->{options}{'no-warn'}         = 0;    # TexInfo option to not warn about the state of the module
-
-    %debug = ();
+    foreach ( keys %debug ) {
+	# Keep hardcoded value for development use-case, editing
+	# directly %debug instead of using the command line.
+	$self->{options}{'debug-' . $_} = $debug{$_};
+    }
 
     # FIXME: %commands and %separated_command should also be restored to their
     #        default values.
@@ -1647,10 +1650,9 @@ sub initialize {
         }
     }
 
-    if ( $self->{options}{'debug'} ) {
-        foreach ( $self->{options}{'debug'} ) {
-            $debug{$_} = 1;
-        }
+    # Read back to %debug
+    foreach ( keys %debug ) {
+	$debug{$_} = $self->{options}{'debug-' . $_};
     }
 
     if ( $options{'exclude_include'} ) {
