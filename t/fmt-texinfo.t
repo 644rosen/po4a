@@ -20,5 +20,12 @@ for my $test (qw(longmenu partialmenus comments tindex environment
       };
 }
 
+push @tests,
+  {
+    'format'  => 'texinfo',
+    'input'   => "fmt/texinfo/indices.texi",
+    'options' => '-o no-warn -o type-as-context -o context_module=Locale::Po4a::Texinfo ',
+  };
+
 run_all_tests(@tests);
 0;

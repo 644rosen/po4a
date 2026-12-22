@@ -1,0 +1,36 @@
+\input texinfo
+
+@c These must be translated, as they are concepts
+@cindex function
+The concept named @dfn{function}.
+
+@cindex type
+The concept named @dfn{type}.
+
+@cindex variable
+The concept named @dfn{variable}.
+
+@cindex program
+The concept named @dfn{program}.
+
+@cindex keystroke
+The concept named @dfn{keystroke}.
+
+@c These should not be translated, as they are specific identifiers
+@findex function
+The function named @code{function}.
+
+@tindex type
+The type named @code{type}.
+
+@vindex variable
+The variable named @code{variable}.
+
+@pindex program
+The program named @command{program}.
+
+@kindex keystroke
+The keystroke @samp{keystroke}.
+
+@defindex new
+@newindex new index

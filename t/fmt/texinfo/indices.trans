@@ -1,0 +1,42 @@
+\input texinfo
+@c ===========================================================================
+@c
+@c This file was generated with po4a. Translate the source file.
+@c
+@c ===========================================================================
+
+
+@c These must be translated, as they are concepts
+@cindex FUNCTION
+The concept named @dfn{FUNCTION}.
+
+@cindex TYPE
+The concept named @dfn{TYPE}.
+
+@cindex VARIABLE
+The concept named @dfn{VARIABLE}.
+
+@cindex PROGRAM
+The concept named @dfn{PROGRAM}.
+
+@cindex KEYSTROKE
+The concept named @dfn{KEYSTROKE}.
+
+@c These should not be translated, as they are specific identifiers
+@findex function
+The FUNCTION named @code{function}.
+
+@tindex type
+The TYPE named @code{type}.
+
+@vindex variable
+The VARIABLE named @code{variable}.
+
+@pindex program
+The PROGRAM named @command{program}.
+
+@kindex keystroke
+The KEYSTROKE @samp{keystroke}.
+
+@defindex new
+@newindex NEW INDEX

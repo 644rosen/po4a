@@ -1,0 +1,143 @@
+# SOME DESCRIPTIVE TITLE
+# Copyright (C) YEAR Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 10:56+0100\n"
+"PO-Revision-Date: 2026-12-22 10:59+0100\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: cindex
+#: indices.texi:4
+#, no-wrap
+msgctxt "cindex"
+msgid "function"
+msgstr "FUNCTION"
+
+#. type: Plain text
+#: indices.texi:6
+msgid "The concept named @dfn{function}."
+msgstr "The concept named @dfn{FUNCTION}."
+
+#. type: cindex
+#: indices.texi:7
+#, no-wrap
+msgctxt "cindex"
+msgid "type"
+msgstr "TYPE"
+
+#. type: Plain text
+#: indices.texi:9
+msgid "The concept named @dfn{type}."
+msgstr "The concept named @dfn{TYPE}."
+
+#. type: cindex
+#: indices.texi:10
+#, no-wrap
+msgctxt "cindex"
+msgid "variable"
+msgstr "VARIABLE"
+
+#. type: Plain text
+#: indices.texi:12
+msgid "The concept named @dfn{variable}."
+msgstr "The concept named @dfn{VARIABLE}."
+
+#. type: cindex
+#: indices.texi:13
+#, no-wrap
+msgctxt "cindex"
+msgid "program"
+msgstr "PROGRAM"
+
+#. type: Plain text
+#: indices.texi:15
+msgid "The concept named @dfn{program}."
+msgstr "The concept named @dfn{PROGRAM}."
+
+#. type: cindex
+#: indices.texi:16
+#, no-wrap
+msgctxt "cindex"
+msgid "keystroke"
+msgstr "KEYSTROKE"
+
+#. type: Plain text
+#: indices.texi:18
+msgid "The concept named @dfn{keystroke}."
+msgstr "The concept named @dfn{KEYSTROKE}."
+
+#. type: findex
+#: indices.texi:20
+#, no-wrap
+msgctxt "findex"
+msgid "function"
+msgstr "function"
+
+#. type: Plain text
+#: indices.texi:22
+msgid "The function named @code{function}."
+msgstr "The FUNCTION named @code{function}."
+
+#. type: tindex
+#: indices.texi:23
+#, no-wrap
+msgctxt "tindex"
+msgid "type"
+msgstr "type"
+
+#. type: Plain text
+#: indices.texi:25
+msgid "The type named @code{type}."
+msgstr "The TYPE named @code{type}."
+
+#. type: vindex
+#: indices.texi:26
+#, no-wrap
+msgctxt "vindex"
+msgid "variable"
+msgstr "variable"
+
+#. type: Plain text
+#: indices.texi:28
+msgid "The variable named @code{variable}."
+msgstr "The VARIABLE named @code{variable}."
+
+#. type: pindex
+#: indices.texi:29
+#, no-wrap
+msgctxt "pindex"
+msgid "program"
+msgstr "program"
+
+#. type: Plain text
+#: indices.texi:31
+msgid "The program named @command{program}."
+msgstr "The PROGRAM named @command{program}."
+
+#. type: kindex
+#: indices.texi:32
+#, no-wrap
+msgctxt "kindex"
+msgid "keystroke"
+msgstr "keystroke"
+
+#. type: Plain text
+#: indices.texi:34
+msgid "The keystroke @samp{keystroke}."
+msgstr "The KEYSTROKE @samp{keystroke}."
+
+#. type: newindex
+#: indices.texi:36
+#, no-wrap
+msgctxt "newindex"
+msgid "new index"
+msgstr "NEW INDEX"

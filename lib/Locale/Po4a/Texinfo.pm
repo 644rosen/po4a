@@ -55,6 +55,10 @@ These are this module's particular options:
 
 Do not warn about the current state of this module.
 
+=item type-as-context
+
+Use type as msgctxt unless it is "Plain text".
+
 =back
 
 =head1 SEE ALSO
@@ -142,14 +146,22 @@ my %break_line = ();
 # 1:         arguments should be translated
 my %translate_line_command = ();
 
+my $type_as_context = 0;
+
 sub initialize {
     my $self    = shift;
     my %options = @_;
     $debug{'parse'} = 0;
 
+    $debug{'context'} = 0;
     $self->{options}{'no-warn'} = 0;    # Option to not warn about the state of the module
+    $self->{options}{'type-as-context'} = 0;
 
     $self->Locale::Po4a::TeX::initialize(%options);
+
+    if ($self->{options}{'type-as-context'}) {
+	$type_as_context = 1;
+    }
 }
 
 foreach (
@@ -422,6 +434,16 @@ sub translate_buffer_ignore {
     return ( $buffer, @env );
 }
 $translate_buffer_env{"ignore"} = \&translate_buffer_ignore;
+
+sub get_msgctxt {
+    my $message = shift;
+    print STDERR "msgid = $message->{msgid}, type = $message->{type}\n"
+	if ( $debug{'context'} );
+    if ( $type_as_context && $message->{type} ne "Plain text" ) {
+	return $message->{type};
+    }
+    return "";
+}
 
 foreach (
     qw(appendix appendixsec appendixsubsec appendixsubsubsec author
