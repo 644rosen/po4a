@@ -142,6 +142,15 @@ my %break_line = ();
 # 1:         arguments should be translated
 my %translate_line_command = ();
 
+sub initialize {
+    my $self    = shift;
+    my %options = @_;
+
+    $self->{options}{'no-warn'} = 0;    # Option to not warn about the state of the module
+
+    $self->Locale::Po4a::TeX::initialize(%options);
+}
+
 foreach (
     qw/example smallexample tex display smalldisplay verbatim format smallformat
     flushleft flushright lisp smalllisp ignore/

@@ -1632,7 +1632,6 @@ sub initialize {
     $self->{options}{'exclude_include'} = '';
     $self->{options}{'no_wrap'}         = '';
     $self->{options}{'verbatim'}        = '';
-    $self->{options}{'no-warn'}         = 0;    # TexInfo option to not warn about the state of the module
     foreach ( keys %debug ) {
 	# Keep hardcoded value for development use-case, editing
 	# directly %debug instead of using the command line.
