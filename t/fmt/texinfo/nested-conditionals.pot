@@ -1,0 +1,44 @@
+# SOME DESCRIPTIVE TITLE
+# Copyright (C) YEAR Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 10:56+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: item
+#: nested-conditionals.texi:10
+#, no-wrap
+msgid "First item"
+msgstr ""
+
+#. type: multitable
+#: nested-conditionals.texi:12
+msgid "First tab"
+msgstr ""
+
+#. type: item
+#: nested-conditionals.texi:12
+#, no-wrap
+msgid "Second item"
+msgstr ""
+
+#. type: multitable
+#: nested-conditionals.texi:14
+msgid "Second tab"
+msgstr ""
+
+#. type: Plain text
+#: nested-conditionals.texi:16
+msgid "End text"
+msgstr ""
