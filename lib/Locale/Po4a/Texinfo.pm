@@ -405,11 +405,12 @@ sub translate_buffer_ignore {
 $translate_buffer_env{"ignore"} = \&translate_buffer_ignore;
 
 foreach (
-    qw(appendix appendixsec appendixsubsec appendixsubsubsec author center
-    chapheading chapter cindex defline deftypeline dircategory documentlanguage exdent findex
-    heading include item itemx kindex majorheading opindex pindex section
-    settitle shorttitlepage subheading subsection subsubheading subsubsection
-    subtitle tindex title top unnumbered unnumberedsec unnumberedsubsec
+    qw(appendix appendixsec appendixsubsec appendixsubsubsec author
+    center chapheading chapter cindex defline deftypeline dircategory
+    documentlanguage exdent findex heading headitem include item itemx
+    kindex majorheading opindex pindex section settitle shorttitlepage
+    subheading subsection subsubheading subsubsection subtitle tindex
+    title top unnumbered unnumberedsec unnumberedsubsec
     unnumberedsubsubsec vindex)
   )
 {
@@ -565,10 +566,10 @@ sub environment_line_command {
 #}
 #
 foreach (
-    qw(cartouche copying defblock detailmenu direntry displaymath
-    documentdescription group ifdocbook ifhtml ifinfo iflatex ifnotdocbook
-    ifnothtml ifnotinfo ifnotplaintext ifnottex ifnotxml ifplaintext iftex
-    ifxml menu nodedescriptionblock titlepage)
+    qw(cartouche copying defblock description detailmenu direntry displaymath
+    documentdescription documentinfo group ifdocbook ifhtml ifinfo iflatex
+    ifnotdocbook ifnothtml ifnotinfo ifnotplaintext ifnottex ifnotxml
+    ifplaintext iftex ifxml menu nodedescriptionblock publication titlepage)
   )
 {
     $commands{$_}               = \&environment_line_command;

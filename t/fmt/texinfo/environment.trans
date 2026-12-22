@@ -1,0 +1,29 @@
+\input texinfo
+@c ===========================================================================
+@c
+@c This file was generated with po4a. Translate the source file.
+@c
+@c ===========================================================================
+
+
+@documentinfo
+@title Some TITLE
+@subtitle SUBTITLE
+@author Somebody
+@author SOMEBODY (Translation)
+@end documentinfo
+
+@c Simple table 3 columns, 2 rows (1 header, 1 normal)
+@multitable @columnfractions .2 .3 .5
+@headitem HEAD 1
+@tab HEAD 2
+@tab HEAD 3
+@item VALUE 1
+@tab VALUE 2
+@tab VALUE 3
+@end multitable
+
+@c TODO: Only used in gnulib/doc/bitset.texi
+@description @code
+This is a DESCRIPTION
+@end description

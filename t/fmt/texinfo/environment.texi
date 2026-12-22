@@ -1,0 +1,22 @@
+\input texinfo
+
+@documentinfo
+@title Some title
+@subtitle Subtitle
+@author Somebody
+@end documentinfo
+
+@c Simple table 3 columns, 2 rows (1 header, 1 normal)
+@multitable @columnfractions .2 .3 .5
+@headitem Head 1
+@tab Head 2
+@tab Head 3
+@item Value 1
+@tab Value 2
+@tab Value 3
+@end multitable
+
+@c TODO: Only used in gnulib/doc/bitset.texi
+@description @code
+This is a description
+@end description

@@ -10,7 +10,7 @@ use Testhelper;
 
 my @tests;
 
-for my $test (qw(longmenu partialmenus comments tindex)) {
+for my $test (qw(longmenu partialmenus comments tindex environment)) {
     push @tests,
       {
         'format'  => 'texinfo',
