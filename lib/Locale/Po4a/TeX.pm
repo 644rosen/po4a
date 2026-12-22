@@ -1316,7 +1316,20 @@ $commands{'end'} = sub {
       if ( $debug{'commands'} || $debug{'environments'} );
 
     # verify that this environment was the last pushed environment.
-    if ( !@$env || @$env[-1] ne $args->[1] ) {
+    if ( $args->[1] =~ /^if/ && grep( @$env, $args->[1] ) ) {
+	# TODO: This "delete_from_array" shouldn't be implemented here
+	my @oldEnv = @$env;
+	my @newEnv = ();
+	my $found = 0;
+	foreach ( reverse( @oldEnv ) ) {
+	    if ( !$found && $_ eq $args->[1] ) {
+		$found = 1;
+	    } else {
+		push @newEnv, $_;
+	    }
+	}
+	@$env = @newEnv;
+    } elsif ( !@$env || @$env[-1] ne $args->[1] ) {
 
         # a begin may have been hidden in the middle of a translated
         # buffer. FIXME: Just warn for now.
