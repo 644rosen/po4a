@@ -145,6 +145,7 @@ my %translate_line_command = ();
 sub initialize {
     my $self    = shift;
     my %options = @_;
+    $debug{'parse'} = 0;
 
     $self->{options}{'no-warn'} = 0;    # Option to not warn about the state of the module
 
@@ -223,11 +224,15 @@ sub do_break_line_command {
 	@args = ( " ", $arg );
     }
     if ( is_closed( $paragraph ) ) {
+	print STDERR "parse:paragraph is closed: \"$paragraph\"\n"
+	    if ( $debug{'parse'} );
 	my $t = undef;
 	( $t, @env ) = &{ $commands{$cmd} }( $self, $cmd, "", \@args, \@env, 1 );
 	$self->pushline( $spaces . $t . "\n" );
 	return ( "" , @env );
     } else {
+	print STDERR "parse:keep paragraph: \"$paragraph\"\n"
+	    if ( $debug{'parse'} );
 	return ( $paragraph, @env );
     }
 }
@@ -248,6 +253,8 @@ sub parse {
           defined($line);
           ( $line, $ref ) = get_line($self) ) {
         chomp($line);
+        print STDERR "parse:chomped line: \"$line\"\n"
+            if ( $debug{'parse'} );
         $self->{ref} = "$ref";
 
         if ( $line =~ /^\s*$RE_COMMENT\s*po4a\s*:/ ) {
