@@ -565,9 +565,9 @@ sub environment_line_command {
 #}
 #
 foreach (
-    qw(cartouche copying copyingg defblock detailmenu direntry displaymath
+    qw(cartouche copying defblock detailmenu direntry displaymath
     documentdescription group ifdocbook ifhtml ifinfo iflatex ifnotdocbook
-    ifnothtml ifnotinfo ifnotplaintextg ifnottex ifnotxml ifplaintext iftex
+    ifnothtml ifnotinfo ifnotplaintext ifnottex ifnotxml ifplaintext iftex
     ifxml menu nodedescriptionblock titlepage)
   )
 {
