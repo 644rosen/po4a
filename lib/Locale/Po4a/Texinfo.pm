@@ -184,9 +184,56 @@ END
     $docheader_pushed = 1;
 }
 
+# Helper to avoid repetition
+my sub get_line {
+    my $self = shift;
+    my ( $line, $ref ) = $self->shiftline();
+    undef $self->{type};
+    return ( $line, $ref );
+}
+
+# Translate and update the paragraph and environment
+sub do_translate {
+    my $self = shift;
+    my $paragraph = shift;
+    my @env = @_;
+    my $t = undef;
+    if ( length($paragraph) ) {
+	( $t, @env ) = translate_buffer( $self, $paragraph, undef, @env );
+	$self->pushline($t);
+	return ( "", @env );
+    } else {
+	return ( $paragraph, @env );
+    }
+}
+
+# Process a break_line command, or keep the paragraph if a braced
+# command inside spans more than one line.
+sub do_break_line_command {
+    my $self = shift;
+    my $paragraph = shift;
+    my ( $spaces, $cmd, $arg ) = ( shift, shift, shift );
+    my @env = @_;
+
+    my @args = ();
+    if ( defined $arg and length $arg ) {
+
+	# FIXME: keep the spaces ?
+	$arg =~ s/\s*$//s;
+	@args = ( " ", $arg );
+    }
+    if ( is_closed( $paragraph ) ) {
+	my $t = undef;
+	( $t, @env ) = &{ $commands{$cmd} }( $self, $cmd, "", \@args, \@env, 1 );
+	$self->pushline( $spaces . $t . "\n" );
+	return ( "" , @env );
+    } else {
+	return ( $paragraph, @env );
+    }
+}
+
 sub parse {
     my $self = shift;
-    my ( $line, $ref );
     my $paragraph = "";    # Buffer where we put the paragraph while building
     my @env       = ();    # environment stack
     my $t         = "";
@@ -197,14 +244,14 @@ sub parse {
       . "(use -o no-warn to remove this message)\n"
       unless $self->{options}{'no-warn'};
   LINE:
-    undef $self->{type};
-    ( $line, $ref ) = $self->shiftline();
-
-    while ( defined($line) ) {
+    for ( my ( $line, $ref ) = get_line($self);
+          defined($line);
+          ( $line, $ref ) = get_line($self) ) {
         chomp($line);
         $self->{ref} = "$ref";
 
-        if ( $line =~ /^\s*@\s*po4a\s*:/ ) {
+        if ( $line =~ /^\s*$RE_COMMENT\s*po4a\s*:/ ) {
+            # The line contains a command, process it first and skip it
             parse_definition_line( $self, $line );
             goto LINE;
         }
@@ -214,26 +261,15 @@ sub parse {
             $closed = is_closed($paragraph);
         }
 
-        #        if (not $closed) {
-        #            print "not closed. line: '$line'\n            para: '$paragraph'\n";
-        #        }
-
         if ( $closed and $line =~ /^\s*$/ ) {
-
             # An empty line. This indicates the end of the current
             # paragraph.
-            $paragraph .= $line . "\n";
-            if ( length($paragraph) ) {
-                ( $t, @env ) = translate_buffer( $self, $paragraph, undef, @env );
-                $self->pushline($t);
-                $paragraph = "";
-            }
+            ( $paragraph, @env ) =
+                $self->do_translate ( $paragraph . $line . "\n", @env );
         } elsif ( $line =~ m/^\\input / ) {
-            if ( length($paragraph) ) {
-                ( $t, @env ) = translate_buffer( $self, $paragraph, undef, @env );
-                $self->pushline($t);
-                $paragraph = "";
-            }
+            ( $paragraph, @env ) =
+                $self->do_translate ( $paragraph, @env );
+            # Push this line unchanged, it's the texinfo identifier
             $self->pushline( $line . "\n" );
             $self->push_docheader();
         } elsif ( $line =~ m/^$RE_COMMENT/ ) {
@@ -241,43 +277,36 @@ sub parse {
                 $self->add_comment($1);
             }
             $self->push_docheader();
+            # Push this line unchanged, it's source comment
             $self->pushline( $line . "\n" );
         } elsif ( $closed
             and ( $line =~ /(^\s*)@([^ ]*?)(?: +(.*))?$/ )
             and ( defined $commands{$2} )
             and ( $break_line{$2} ) )
         {
-            my ( $spaces, $cmd, $arg ) = ( $1, $2, $3 );
-            if ( length($paragraph) ) {
-                ( $t, @env ) = translate_buffer( $self, $paragraph, undef, @env );
-                $self->pushline($t);
-                $paragraph = "";
-            }
-            my @args = ();
-            if ( defined $arg and length $arg ) {
+            # Translate current paragraph
+            ( $paragraph, @env ) =
+                $self->do_translate ( $paragraph, @env );
 
-                # FIXME: keep the spaces ?
-                $arg =~ s/\s*$//s;
-                @args = ( " ", $arg );
-            }
-            ( $t, @env ) = &{ $commands{$cmd} }( $self, $cmd, "", \@args, \@env, 1 );
-            $self->pushline( $spaces . $t . "\n" );
+            # Parse current command
+            ( $paragraph, @env ) =
+                $self->do_break_line_command( $paragraph . $line . "\n",
+                                              $1, $2, $3, @env );
+        } elsif ( !in_verbatim(@env)
+            and (( $paragraph . $line ) =~ /(^\s*)@([^ ]*?)(?: +(.*))?$/s )
+            and ( defined $commands{$2} )
+            and ( $break_line{$2} ) ) {
+            ( $paragraph, @env ) =
+                $self->do_break_line_command( $paragraph . $line . "\n",
+                                              $1, $2, $3, @env );
         } else {
-
             # continue the same paragraph
             $paragraph .= $line . "\n";
         }
-
-        # Reinit the loop
-        ( $line, $ref ) = $self->shiftline();
-        undef $self->{type};
     }
 
-    if ( length($paragraph) ) {
-        ( $t, @env ) = translate_buffer( $self, $paragraph, undef, @env );
-        $self->pushline($t);
-        $paragraph = "";
-    }
+    # Translate last paragraph
+    $self->do_translate( $paragraph, @env );
 }    # end of parse
 
 sub line_command {
