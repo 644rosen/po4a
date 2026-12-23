@@ -1,0 +1,14 @@
+\input texinfo
+@c ===========================================================================
+@c
+@c This file was generated with po4a. Translate the source file.
+@c
+@c ===========================================================================
+
+
+@c From https://github.com/mquinson/po4a/issues/176
+@itemize
+@item ITEM 1
+@item @url{http://www.example.org/some/long/uri/here?lang=b,
+           ITEM 2}
+@itemize

@@ -145,6 +145,7 @@ my %translate_line_command = ();
 sub initialize {
     my $self    = shift;
     my %options = @_;
+    $debug{'parse'} = 0;
 
     $self->{options}{'no-warn'} = 0;    # Option to not warn about the state of the module
 
@@ -199,9 +200,13 @@ sub parse {
   LINE:
     undef $self->{type};
     ( $line, $ref ) = $self->shiftline();
+    print STDERR "parse:shiftline: \"$line\", $ref\n"
+	if ( $debug{'parse'} );
 
     while ( defined($line) ) {
         chomp($line);
+	print STDERR "parse:chomped line: \"$line\"\n"
+	    if ( $debug{'parse'} );
         $self->{ref} = "$ref";
 
         if ( $line =~ /^\s*@\s*po4a\s*:/ ) {
@@ -213,13 +218,12 @@ sub parse {
         if ( !in_verbatim(@env) ) {
             $closed = is_closed($paragraph);
         }
-
-        #        if (not $closed) {
-        #            print "not closed. line: '$line'\n            para: '$paragraph'\n";
-        #        }
+	print STDERR "parse:closed? $closed\n"
+	    if ( $debug{'parse'} );
 
         if ( $closed and $line =~ /^\s*$/ ) {
-
+	    print STDERR "parse:empty line, adding newline\n"
+		if ( $debug{'parse'} );
             # An empty line. This indicates the end of the current
             # paragraph.
             $paragraph .= $line . "\n";
@@ -229,6 +233,8 @@ sub parse {
                 $paragraph = "";
             }
         } elsif ( $line =~ m/^\\input / ) {
+	    print STDERR "parse:input paragraph: \"$paragraph\"\n"
+		if ( $debug{'parse'} );
             if ( length($paragraph) ) {
                 ( $t, @env ) = translate_buffer( $self, $paragraph, undef, @env );
                 $self->pushline($t);
@@ -237,7 +243,11 @@ sub parse {
             $self->pushline( $line . "\n" );
             $self->push_docheader();
         } elsif ( $line =~ m/^$RE_COMMENT/ ) {
+	    print STDERR "parse:checking comment\n"
+		if ( $debug{'parse'} );
             if ( $line =~ m/^\@(?:c|comment).*?TRANSLATORS:(.*)$/ ) {
+		print STDERR "parse:translator comment: \"$1\"\n"
+		    if ( $debug{'parse'} );
                 $self->add_comment($1);
             }
             $self->push_docheader();
@@ -247,6 +257,8 @@ sub parse {
             and ( defined $commands{$2} )
             and ( $break_line{$2} ) )
         {
+	    print STDERR "parse:closing path\n"
+		if ( $debug{'parse'} );
             my ( $spaces, $cmd, $arg ) = ( $1, $2, $3 );
             if ( length($paragraph) ) {
                 ( $t, @env ) = translate_buffer( $self, $paragraph, undef, @env );
@@ -263,6 +275,8 @@ sub parse {
             ( $t, @env ) = &{ $commands{$cmd} }( $self, $cmd, "", \@args, \@env, 1 );
             $self->pushline( $spaces . $t . "\n" );
         } else {
+	    print STDERR "parse:continuing paragraph\n"
+		if ( $debug{'parse'} );
 
             # continue the same paragraph
             $paragraph .= $line . "\n";
@@ -271,9 +285,14 @@ sub parse {
         # Reinit the loop
         ( $line, $ref ) = $self->shiftline();
         undef $self->{type};
+
+	print STDERR "parse:shiftline (loop): \"$line\", $ref\n"
+	    if ( $debug{'parse'} );
     }
 
     if ( length($paragraph) ) {
+	print STDERR "parse:cleanup paragraph: \"$paragraph\"\n"
+	    if ( $debug{'parse'} );
         ( $t, @env ) = translate_buffer( $self, $paragraph, undef, @env );
         $self->pushline($t);
         $paragraph = "";
